@@ -239,8 +239,10 @@ h1, h2, .site-name {
 
 
 /* -----------------------------------
-   CONTENT LINKS (PROJECTS / RESUME)
+   CONTENT LINKS (HOME / PROJECTS / RESUME)
 ----------------------------------- */
+.hero-text a,
+.hero-text a:visited,
 .resume-body a,
 .resume-body a:visited {
   color: var(--lime);
@@ -252,6 +254,8 @@ h1, h2, .site-name {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+.hero-text a:hover,
+.hero-text a:focus,
 .resume-body a:hover,
 .resume-body a:focus {
   background-color: var(--lime);

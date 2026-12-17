@@ -238,5 +238,25 @@ h1, h2, .site-name {
 }
 
 
+/* -----------------------------------
+   CONTENT LINKS (PROJECTS / RESUME)
+----------------------------------- */
+.resume-body a,
+.resume-body a:visited {
+  color: var(--lime);
+  background-color: rgba(200, 255, 122, 0.14);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.resume-body a:hover,
+.resume-body a:focus {
+  background-color: var(--lime);
+  color: var(--dark-green);
+  text-decoration: none;
+}
 
 

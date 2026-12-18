@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- External CSS -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -72,7 +72,7 @@
 
     <!-- CONSTELLATION CONTROLS -->
     <div class="viz-controls">
-      <div class="filter-group" role="group" aria-label="Filter constellation">
+      <div class="filter-group" role="group" aria-label="Filter constellation and shelf">
         <button class="filter-pill active" data-filter="all">All Books</button>
         <button class="filter-pill" data-filter="prize">Prize Longlists ✧</button>
         <button class="filter-pill" data-filter="five">5-Star Favorites</button>
@@ -112,6 +112,36 @@
         <blockquote class="detail-note" id="detail-note" hidden></blockquote>
         <p class="detail-dates" id="detail-dates"></p>
       </aside>
+    </section>
+
+    <!-- DATA-DRIVEN BOOKSHELF -->
+    <section class="shelf-section" aria-labelledby="shelf-heading">
+      <div class="shelf-header">
+        <div>
+          <h2 id="shelf-heading">The Data-Driven Shelf</h2>
+          <p class="shelf-subtitle">
+            Spine height encodes page count. Fill &amp; border encode genre. Hover or click any spine to inspect.
+          </p>
+        </div>
+        <div class="shelf-legend">
+          <span><i class="swatch swatch--spec"></i> Speculative / Horror / Weird</span>
+          <span><i class="swatch swatch--lit"></i> Literary Fiction</span>
+          <span><i class="swatch swatch--nf"></i> Nonfiction</span>
+        </div>
+      </div>
+
+      <div class="shelf-scroll">
+        <div class="bookshelf-track" id="bookshelf-track" aria-label="Proportional book spine chart">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="shelf-ledge" aria-hidden="true"></div>
+
+      <div class="shelf-detail-bar" id="shelf-detail-bar" aria-live="polite">
+        <span class="shelf-detail-title" id="shelf-detail-title">Hover or click a spine</span>
+        <span class="shelf-detail-meta" id="shelf-detail-meta"></span>
+        <span class="shelf-detail-note" id="shelf-detail-note"></span>
+      </div>
     </section>
   </main>
 
@@ -176,7 +206,9 @@
           activeFilter = btn.dataset.filter;
           document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          renderConstellation(getYearBooks());
+          const yearBooks = getYearBooks();
+          renderConstellation(yearBooks);
+          renderBookshelf(yearBooks);
         });
       });
     }
@@ -186,13 +218,32 @@
       return allBooks.filter(b => b.year === activeYear);
     }
 
+    function matchesActiveFilter(book) {
+      return (
+        activeFilter === "all" ||
+        (activeFilter === "prize" && Boolean(book.prize)) ||
+        (activeFilter === "five" && book.rating === 5)
+      );
+    }
+
+    function getGenreClass(genre = "") {
+      const g = genre.toLowerCase();
+      if (g.includes("nonfiction")) return "spine--nf";
+      if (g.includes("horror") || g.includes("speculative") || g.includes("weird")) return "spine--spec";
+      return "spine--lit";
+    }
+
     function render() {
       const yearBooks = getYearBooks();
       renderTelemetry(yearBooks);
       renderConstellation(yearBooks);
+      renderBookshelf(yearBooks);
 
       const featured = yearBooks[yearBooks.length - 1] || yearBooks[0];
-      if (featured) showBookDetail(featured);
+      if (featured) {
+        showBookDetail(featured);
+        showShelfDetail(featured);
+      }
     }
 
     function renderTelemetry(books) {
@@ -223,10 +274,7 @@
       layer.innerHTML = "";
 
       books.forEach(book => {
-        const matchesFilter =
-          activeFilter === "all" ||
-          (activeFilter === "prize" && Boolean(book.prize)) ||
-          (activeFilter === "five" && book.rating === 5);
+        const matchesFilter = matchesActiveFilter(book);
 
         const star = document.createElement("button");
         star.className = "star-point";
@@ -257,6 +305,67 @@
       });
     }
 
+    function renderBookshelf(books) {
+      const track = document.getElementById("bookshelf-track");
+      track.innerHTML = "";
+
+      const maxPages = Math.max(...books.map(b => b.pages || 260), 400);
+
+      books.forEach(book => {
+        const matchesFilter = matchesActiveFilter(book);
+        const pages = book.pages || 260;
+
+        // Scale spine height between 110px and 235px based on page count
+        const heightPx = Math.round(110 + ((pages / maxPages) * 125));
+        // Subtle width bump for 5-star reads
+        const widthPx = book.rating === 5 ? 38 : 32;
+
+        const spine = document.createElement("button");
+        spine.className = `book-spine ${getGenreClass(book.genre)}`;
+        if (!matchesFilter) spine.classList.add("book-spine--dimmed");
+        if (book.title === selectedBookTitle) spine.classList.add("book-spine--selected");
+
+        spine.style.height = `${heightPx}px`;
+        spine.style.width = `${widthPx}px`;
+        spine.setAttribute("aria-label", `${book.title} by ${book.author}, ${pages} pages`);
+
+        const shortTitle = book.title.split(":")[0];
+        spine.innerHTML = `
+          ${book.prize ? '<span class="spine-prize" aria-hidden="true">✧</span>' : ''}
+          <span class="spine-title">${shortTitle}</span>
+        `;
+
+        spine.addEventListener("mouseenter", () => {
+          showShelfDetail(book);
+          showBookDetail(book);
+        });
+        spine.addEventListener("focus", () => {
+          showShelfDetail(book);
+          showBookDetail(book);
+        });
+        spine.addEventListener("click", () => {
+          selectedBookTitle = book.title;
+          document.querySelectorAll(".book-spine").forEach(s => s.classList.remove("book-spine--selected"));
+          spine.classList.add("book-spine--selected");
+          showShelfDetail(book);
+          showBookDetail(book);
+        });
+
+        track.appendChild(spine);
+      });
+    }
+
+    function showShelfDetail(book) {
+      document.getElementById("shelf-detail-title").textContent = `${book.title} — ${book.author}`;
+      const parts = [];
+      if (book.pages) parts.push(`${book.pages} pp.`);
+      if (book.genre) parts.push(book.genre);
+      if (book.prize) parts.push(`✧ ${book.prize}`);
+      if (book.rating) parts.push(`★ ${book.rating}`);
+      document.getElementById("shelf-detail-meta").textContent = parts.join("  ·  ");
+      document.getElementById("shelf-detail-note").textContent = book.note ? `“${book.note}”` : "";
+    }
+
     function showBookDetail(book) {
       document.getElementById("detail-eyebrow").textContent = `Finished in ${book.year}`;
       document.getElementById("detail-title").textContent = book.title;
@@ -264,6 +373,13 @@
 
       const badges = document.getElementById("detail-badges");
       badges.innerHTML = "";
+
+      if (book.pages) {
+        const pg = document.createElement("span");
+        pg.className = "detail-badge";
+        pg.textContent = `${book.pages} pages`;
+        badges.appendChild(pg);
+      }
 
       if (book.genre) {
         const g = document.createElement("span");

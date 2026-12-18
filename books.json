@@ -10,7 +10,8 @@
       "prize": "International Booker",
       "x": 78,
       "y": 90,
-      "note": "The reality of being a woman in Mexico is on full display and deserves our attention, the book is powerful and brutal."
+      "note": "The reality of being a woman in Mexico is on full display and deserves our attention, the book is powerful and brutal.",
+      "pages": 160
     },
     {
       "title": "Muñeca",
@@ -22,7 +23,8 @@
       "prize": null,
       "x": 65,
       "y": 72,
-      "note": "Fun and witchy."
+      "note": "Fun and witchy.",
+      "pages": 304
     },
     {
       "title": "Sunburn",
@@ -34,7 +36,8 @@
       "prize": "Women's Prize",
       "x": 90,
       "y": 18,
-      "note": "So sweet and tender, I need to start writing letters!"
+      "note": "So sweet and tender, I need to start writing letters!",
+      "pages": 304
     },
     {
       "title": "On the Calculation of Volume I",
@@ -46,7 +49,8 @@
       "prize": "International Booker",
       "x": 22,
       "y": 58,
-      "note": "A slow-burn, reflective, and strange."
+      "note": "A slow-burn, reflective, and strange.",
+      "pages": 160
     },
     {
       "title": "The Lamb",
@@ -58,7 +62,8 @@
       "prize": null,
       "x": 72,
       "y": 92,
-      "note": "A little too much for me, I just wanted her mom to be better."
+      "note": "A little too much for me, I just wanted her mom to be better.",
+      "pages": 304
     },
     {
       "title": "Patricia Wants to Cuddle",
@@ -70,7 +75,8 @@
       "prize": null,
       "x": 62,
       "y": 82,
-      "note": "Very funny and silly, a lesbian sasquatch, I was hooked."
+      "note": "Very funny and silly, a lesbian sasquatch, I was hooked.",
+      "pages": 208
     },
     {
       "title": "Yesteryear",
@@ -82,7 +88,8 @@
       "prize": null,
       "x": 48,
       "y": 64,
-      "note": "This pulled me out of my reading slump!"
+      "note": "This pulled me out of my reading slump!",
+      "pages": 304
     },
     {
       "title": "The Wilderness",
@@ -94,7 +101,8 @@
       "prize": "National Book Award",
       "x": 80,
       "y": 24,
-      "note": "Reflective and tender, I was rooting for them all."
+      "note": "Reflective and tender, I was rooting for them all.",
+      "pages": 352
     },
     {
       "title": "Audition",
@@ -106,7 +114,8 @@
       "prize": "Booker",
       "x": 28,
       "y": 46,
-      "note": "Not my favorite, but I liked the prose."
+      "note": "Not my favorite, but I liked the prose.",
+      "pages": 208
     },
     {
       "title": "Hurricane Season",
@@ -118,7 +127,8 @@
       "prize": "International Booker",
       "x": 85,
       "y": 95,
-      "note": "I felt like I couldn't breath reading this, it was just so brutal, the structure of her prose was so well done and has the intended impact of making you feel like you are suffocating."
+      "note": "I felt like I couldn't breath reading this, it was just so brutal, the structure of her prose was so well done and has the intended impact of making you feel like you are suffocating.",
+      "pages": 224
     },
     {
       "title": "Girlfriends",
@@ -130,7 +140,8 @@
       "prize": null,
       "x": 84,
       "y": 28,
-      "note": "Just girlies figuring out life and things, very sweet and sometimes funny."
+      "note": "Just girlies figuring out life and things, very sweet and sometimes funny.",
+      "pages": 192
     },
     {
       "title": "One Day, Everyone Will Have Always Been Against This",
@@ -142,7 +153,8 @@
       "prize": "National Book Award",
       "x": 30,
       "y": 78,
-      "note": "Required reading."
+      "note": "Required reading.",
+      "pages": 208
     },
     {
       "title": "Taiwan Travelogue",
@@ -154,7 +166,8 @@
       "prize": "National Book Award",
       "x": 74,
       "y": 22,
-      "note": "I was so in love with the characters and their story, and now I really want to visit Taiwan!"
+      "note": "I was so in love with the characters and their story, and now I really want to visit Taiwan!",
+      "pages": 256
     },
     {
       "title": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence",
@@ -166,7 +179,8 @@
       "prize": null,
       "x": 14,
       "y": 72,
-      "note": "A good critique on the explotative nature and reality of AI as well as some bits of history."
+      "note": "A good critique on the explotative nature and reality of AI as well as some bits of history.",
+      "pages": 336
     },
     {
       "title": "AI Literacy Fundamentals: Helping You Join the AI Conversation",
@@ -178,7 +192,8 @@
       "prize": null,
       "x": 12,
       "y": 18,
-      "note": "Informative."
+      "note": "Informative.",
+      "pages": 220
     },
     {
       "title": "Sky Daddy",
@@ -190,7 +205,8 @@
       "prize": null,
       "x": 68,
       "y": 84,
-      "note": "What is wrong with her.... I love it, also now I am going to make vision boards."
+      "note": "What is wrong with her.... I love it, also now I am going to make vision boards.",
+      "pages": 272
     },
     {
       "title": "A Good Person",
@@ -202,7 +218,8 @@
       "prize": null,
       "x": 70,
       "y": 54,
-      "note": "She is awful, but also...valid."
+      "note": "She is awful, but also...valid.",
+      "pages": 288
     },
     {
       "title": "Kitten",
@@ -214,7 +231,8 @@
       "prize": null,
       "x": 76,
       "y": 42,
-      "note": "Girl I get it, growing up is hard, escapism and arrested development at it's finest."
+      "note": "Girl I get it, growing up is hard, escapism and arrested development at it's finest.",
+      "pages": 240
     },
     {
       "title": "Slewfoot: A Tale of Bewitchery",
@@ -226,7 +244,8 @@
       "prize": null,
       "x": 74,
       "y": 88,
-      "note": "Vengeance was so sweet, so witchy and SO GOOD, great Halloween read."
+      "note": "Vengeance was so sweet, so witchy and SO GOOD, great Halloween read.",
+      "pages": 320
     },
     {
       "title": "Model Home",
@@ -238,7 +257,8 @@
       "prize": null,
       "x": 88,
       "y": 86,
-      "note": "I cried, this was scary and heartbreaking."
+      "note": "I cried, this was scary and heartbreaking.",
+      "pages": 304
     },
     {
       "title": "The Disappearers",
@@ -250,7 +270,8 @@
       "prize": null,
       "x": 45,
       "y": 74,
-      "note": ""
+      "note": "",
+      "pages": 320
     },
     {
       "title": "The End of Everything",
@@ -262,7 +283,8 @@
       "prize": "Booker",
       "x": 20,
       "y": 70,
-      "note": "A commentary on fractured connection and confusion in the face of a mysterious societal collapse."
+      "note": "A commentary on fractured connection and confusion in the face of a mysterious societal collapse.",
+      "pages": 224
     },
     {
       "title": "Pachinko",
@@ -274,7 +296,8 @@
       "prize": "National Book Award",
       "x": 92,
       "y": 32,
-      "note": ""
+      "note": "",
+      "pages": 490
     },
     {
       "title": "Switzy: A Novel",
@@ -286,7 +309,8 @@
       "prize": "Booker",
       "x": 34,
       "y": 62,
-      "note": "This felt disorienting in a way that seems to mimic the experience of a mind in cognitive decline?"
+      "note": "This felt disorienting in a way that seems to mimic the experience of a mind in cognitive decline?",
+      "pages": 224
     }
   ]
 }

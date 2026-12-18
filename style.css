@@ -263,4 +263,361 @@ h1, h2, .site-name {
   text-decoration: none;
 }
 
+/* -----------------------------------
+   READING CONSTELLATION PAGE
+----------------------------------- */
+.reading-page {
+  padding: 2rem 10% 5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.reading-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.reading-header h1 {
+  font-size: 3rem;
+  margin: 0 0 0.4rem;
+}
+
+.reading-subtitle {
+  margin: 0;
+  opacity: 0.85;
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+/* Year Switcher Pills */
+.year-switcher {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.year-pill,
+.filter-pill {
+  background: transparent;
+  color: var(--lime);
+  border: 1px solid rgba(200, 255, 122, 0.35);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.year-pill:hover,
+.filter-pill:hover {
+  border-color: var(--lime);
+  background: rgba(200, 255, 122, 0.12);
+}
+
+.year-pill.active,
+.filter-pill.active {
+  background: var(--lime);
+  color: var(--dark-green);
+  border-color: var(--lime);
+  font-weight: 600;
+}
+
+/* Telemetry Strip */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.telemetry-card {
+  background: rgba(200, 255, 122, 0.05);
+  border: 1px solid rgba(200, 255, 122, 0.22);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.telemetry-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.telemetry-value {
+  font-family: 'Forum', serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.telemetry-value--small {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.telemetry-sub {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Filter & Legend Bar */
+.viz-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.viz-legend {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+
+.legend-star {
+  margin-right: 0.25rem;
+}
+
+.legend-star--prize {
+  font-size: 1.1rem;
+}
+
+/* Constellation + Detail Layout */
+.constellation-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.constellation-wrapper {
+  position: relative;
+  padding: 2rem 2.25rem;
+  background: rgba(200, 255, 122, 0.03);
+  border: 1px solid rgba(200, 255, 122, 0.22);
+  border-radius: 16px;
+}
+
+.constellation-canvas {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border: 1px solid rgba(200, 255, 122, 0.18);
+  border-radius: 10px;
+  background: radial-gradient(circle at center, rgba(200, 255, 122, 0.07) 0%, rgba(15, 47, 42, 0) 70%);
+}
+
+/* Axis Labels */
+.axis-label {
+  position: absolute;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.axis-top {
+  top: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.axis-bottom {
+  bottom: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.axis-left {
+  left: -0.75rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.axis-right {
+  right: -1.1rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* Quadrant Dividers & Subtle Corner Labels */
+.quadrant-line {
+  position: absolute;
+  background: rgba(200, 255, 122, 0.16);
+  pointer-events: none;
+}
+
+.quadrant-line--h {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.quadrant-line--v {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.quadrant-tag {
+  position: absolute;
+  font-size: 0.72rem;
+  opacity: 0.42;
+  pointer-events: none;
+  padding: 0.5rem 0.65rem;
+}
+
+.q-tl { top: 0; left: 0; }
+.q-tr { top: 0; right: 0; text-align: right; }
+.q-bl { bottom: 0; left: 0; }
+.q-br { bottom: 0; right: 0; text-align: right; }
+
+/* Stars */
+.star-point {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  background: transparent;
+  border: none;
+  color: var(--lime);
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  opacity: 0.8;
+  transition: transform 0.2s ease, opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.star-point--prize {
+  font-size: 1.45rem;
+  opacity: 0.95;
+}
+
+.star-point--five {
+  text-shadow: 0 0 10px rgba(200, 255, 122, 0.75);
+}
+
+.star-point:hover,
+.star-point:focus,
+.star-point--selected {
+  transform: translate(-50%, 50%) scale(1.45);
+  opacity: 1;
+  text-shadow: 0 0 14px var(--lime);
+  outline: none;
+  z-index: 5;
+}
+
+.star-point--dimmed {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Book Detail Card */
+.book-detail-card {
+  background: rgba(200, 255, 122, 0.05);
+  border: 1px solid rgba(200, 255, 122, 0.25);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detail-eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin: 0 0 0.4rem;
+}
+
+.detail-title {
+  font-size: 2rem;
+  margin: 0 0 0.25rem;
+  line-height: 1.15;
+}
+
+.detail-author {
+  margin: 0 0 1rem;
+  opacity: 0.85;
+  font-size: 1rem;
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.detail-badge {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 255, 122, 0.35);
+  background: rgba(200, 255, 122, 0.08);
+}
+
+.detail-badge--prize {
+  background: var(--lime);
+  color: var(--dark-green);
+  font-weight: 600;
+  border-color: var(--lime);
+}
+
+.detail-note {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--lime);
+  font-style: italic;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.detail-dates {
+  margin: 0;
+  font-size: 0.82rem;
+  opacity: 0.65;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .constellation-layout {
+    grid-template-columns: 1fr;
+  }
+  .constellation-canvas {
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reading-page {
+    padding: 1.5rem 6% 4rem;
+  }
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 

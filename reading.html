@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Reading Log | Crisol Beliz Bouwens</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="top-bar">
+    <div class="site-name">
+      Crisol <span class="sparkle" aria-hidden="true">✧</span>
+    </div>
+
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a href="index.html">home</a>
+      <a href="resume.html">resume</a>
+      <a href="projects.html">projects</a>
+      <a href="reading.html" class="active">reading</a>
+      <a href="contact.html">contact</a>
+    </nav>
+  </header>
+
+  <main class="reading-page">
+    <section class="reading-header">
+      <div>
+        <h1>Reading Constellation</h1>
+        <p class="reading-subtitle">
+          A living map of what I’ve finished—plotted from cerebral to emotional, and reflective to weird &amp; dark.
+        </p>
+      </div>
+
+      <div class="year-switcher" id="year-switcher" role="tablist" aria-label="Select reading year">
+        <!-- Auto-populated from books.json -->
+      </div>
+    </section>
+
+    <!-- TELEMETRY STRIP -->
+    <section class="telemetry-grid" id="telemetry-grid" aria-label="Reading statistics">
+      <div class="telemetry-card">
+        <span class="telemetry-label">Books Finished</span>
+        <span class="telemetry-value" id="stat-books">—</span>
+        <span class="telemetry-sub" id="stat-books-sub">in selected year</span>
+      </div>
+
+      <div class="telemetry-card">
+        <span class="telemetry-label">Prize Longlists</span>
+        <span class="telemetry-value" id="stat-prizes">—</span>
+        <span class="telemetry-sub" id="stat-prizes-sub">Booker, NBA, Women's Prize &amp; more</span>
+      </div>
+
+      <div class="telemetry-card">
+        <span class="telemetry-label">5-Star Reads ✧</span>
+        <span class="telemetry-value" id="stat-fives">—</span>
+        <span class="telemetry-sub" id="stat-fives-sub">highest rated</span>
+      </div>
+
+      <div class="telemetry-card telemetry-card--wide">
+        <span class="telemetry-label" id="stat-fourth-label">Latest Finish</span>
+        <span class="telemetry-value telemetry-value--small" id="stat-fourth-val">—</span>
+        <span class="telemetry-sub" id="stat-fourth-sub">—</span>
+      </div>
+    </section>
+
+    <!-- CONSTELLATION CONTROLS -->
+    <div class="viz-controls">
+      <div class="filter-group" role="group" aria-label="Filter constellation">
+        <button class="filter-pill active" data-filter="all">All Books</button>
+        <button class="filter-pill" data-filter="prize">Prize Longlists ✧</button>
+        <button class="filter-pill" data-filter="five">5-Star Favorites</button>
+      </div>
+      <div class="viz-legend">
+        <span><span class="legend-star legend-star--prize">✧</span> Prize Longlist</span>
+        <span><span class="legend-star">✦</span> Standard Read</span>
+      </div>
+    </div>
+
+    <!-- CONSTELLATION + DETAIL CARD -->
+    <section class="constellation-layout">
+      <div class="constellation-wrapper">
+        <div class="axis-label axis-top">Weird &amp; Dark</div>
+        <div class="axis-label axis-bottom">Reflective</div>
+        <div class="axis-label axis-left">Cerebral</div>
+        <div class="axis-label axis-right">Emotional</div>
+
+        <div class="constellation-canvas" id="constellation-canvas" aria-label="Interactive reading constellation chart">
+          <div class="quadrant-line quadrant-line--h"></div>
+          <div class="quadrant-line quadrant-line--v"></div>
+
+          <span class="quadrant-tag q-tl">Cerebral · Weird &amp; Dark</span>
+          <span class="quadrant-tag q-tr">Emotional · Weird &amp; Dark</span>
+          <span class="quadrant-tag q-bl">Cerebral · Reflective</span>
+          <span class="quadrant-tag q-br">Emotional · Reflective</span>
+
+          <div id="stars-layer"></div>
+        </div>
+      </div>
+
+      <aside class="book-detail-card" id="book-detail-card" aria-live="polite">
+        <p class="detail-eyebrow" id="detail-eyebrow">Select a star ✧</p>
+        <h2 class="detail-title" id="detail-title">Explore the Constellation</h2>
+        <p class="detail-author" id="detail-author">Hover or click any star on the map to read my notes, rating, and prize tags.</p>
+        <div class="detail-badges" id="detail-badges"></div>
+        <blockquote class="detail-note" id="detail-note" hidden></blockquote>
+        <p class="detail-dates" id="detail-dates"></p>
+      </aside>
+    </section>
+  </main>
+
+  <div class="floating-sparkle sparkle-one" aria-hidden="true">✧</div>
+  <div class="floating-sparkle sparkle-two" aria-hidden="true">✧</div>
+
+  <script>
+    let allBooks = [];
+    let activeYear = "2026";
+    let activeFilter = "all";
+    let selectedBookTitle = null;
+
+    async function initReadingLog() {
+      try {
+        const res = await fetch("books.json");
+        const data = await res.json();
+        allBooks = data.books || [];
+
+        buildYearPills();
+        setupFilters();
+        render();
+      } catch (err) {
+        console.error("Could not load books.json:", err);
+        document.getElementById("detail-title").textContent = "Unable to load books.json";
+        document.getElementById("detail-author").textContent =
+          "Make sure books.json is uploaded in the same folder as reading.html.";
+      }
+    }
+
+    function buildYearPills() {
+      const container = document.getElementById("year-switcher");
+      const years = [...new Set(allBooks.map(b => b.year))].sort((a, b) => Number(b) - Number(a));
+      const options = years.length > 1 ? [...years, "All"] : years;
+
+      if (!options.includes(activeYear)) activeYear = options[0];
+
+      container.innerHTML = "";
+      options.forEach(yr => {
+        const btn = document.createElement("button");
+        btn.className = "year-pill" + (yr === activeYear ? " active" : "");
+        btn.textContent = yr;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", yr === activeYear ? "true" : "false");
+        btn.addEventListener("click", () => {
+          activeYear = yr;
+          selectedBookTitle = null;
+          document.querySelectorAll(".year-pill").forEach(p => {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          render();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function setupFilters() {
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderConstellation(getYearBooks());
+        });
+      });
+    }
+
+    function getYearBooks() {
+      if (activeYear === "All") return allBooks;
+      return allBooks.filter(b => b.year === activeYear);
+    }
+
+    function render() {
+      const yearBooks = getYearBooks();
+      renderTelemetry(yearBooks);
+      renderConstellation(yearBooks);
+
+      const featured = yearBooks[yearBooks.length - 1] || yearBooks[0];
+      if (featured) showBookDetail(featured);
+    }
+
+    function renderTelemetry(books) {
+      const total = books.length;
+      const prizeCount = books.filter(b => b.prize).length;
+      const prizePct = total ? Math.round((prizeCount / total) * 100) : 0;
+      const fiveCount = books.filter(b => b.rating === 5).length;
+
+      document.getElementById("stat-books").textContent = total;
+      document.getElementById("stat-books-sub").textContent =
+        activeYear === "All" ? "all finished reads" : `finished in ${activeYear}`;
+
+      document.getElementById("stat-prizes").textContent = `${prizePct}%`;
+      document.getElementById("stat-prizes-sub").textContent = `${prizeCount} of ${total} books`;
+
+      document.getElementById("stat-fives").textContent = fiveCount;
+      document.getElementById("stat-fives-sub").textContent =
+        fiveCount === 1 ? "5-star rating" : "5-star ratings";
+
+      const latest = books[books.length - 1];
+      document.getElementById("stat-fourth-label").textContent = "Latest Finish";
+      document.getElementById("stat-fourth-val").textContent = latest ? latest.title.split(":")[0] : "—";
+      document.getElementById("stat-fourth-sub").textContent = latest ? latest.author : "";
+    }
+
+    function renderConstellation(books) {
+      const layer = document.getElementById("stars-layer");
+      layer.innerHTML = "";
+
+      books.forEach(book => {
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "prize" && Boolean(book.prize)) ||
+          (activeFilter === "five" && book.rating === 5);
+
+        const star = document.createElement("button");
+        star.className = "star-point";
+        if (book.prize) star.classList.add("star-point--prize");
+        if (book.rating === 5) star.classList.add("star-point--five");
+        if (!matchesFilter) star.classList.add("star-point--dimmed");
+        if (book.title === selectedBookTitle) star.classList.add("star-point--selected");
+
+        const leftPct = 8 + (book.x * 0.84);
+        const bottomPct = 8 + (book.y * 0.84);
+
+        star.style.left = `${leftPct}%`;
+        star.style.bottom = `${bottomPct}%`;
+        star.innerHTML = book.prize ? "✧" : "✦";
+        star.setAttribute("aria-label", `${book.title} by ${book.author}`);
+        star.title = `${book.title} — ${book.author}`;
+
+        star.addEventListener("mouseenter", () => showBookDetail(book));
+        star.addEventListener("focus", () => showBookDetail(book));
+        star.addEventListener("click", () => {
+          selectedBookTitle = book.title;
+          document.querySelectorAll(".star-point").forEach(s => s.classList.remove("star-point--selected"));
+          star.classList.add("star-point--selected");
+          showBookDetail(book);
+        });
+
+        layer.appendChild(star);
+      });
+    }
+
+    function showBookDetail(book) {
+      document.getElementById("detail-eyebrow").textContent = `Finished in ${book.year}`;
+      document.getElementById("detail-title").textContent = book.title;
+      document.getElementById("detail-author").textContent = `by ${book.author}`;
+
+      const badges = document.getElementById("detail-badges");
+      badges.innerHTML = "";
+
+      if (book.genre) {
+        const g = document.createElement("span");
+        g.className = "detail-badge";
+        g.textContent = book.genre;
+        badges.appendChild(g);
+      }
+
+      if (book.prize) {
+        const p = document.createElement("span");
+        p.className = "detail-badge detail-badge--prize";
+        p.textContent = `✧ ${book.prize}`;
+        badges.appendChild(p);
+      }
+
+      if (book.rating) {
+        const r = document.createElement("span");
+        r.className = "detail-badge";
+        r.textContent = `★ ${book.rating.toFixed(book.rating % 1 === 0 ? 0 : 2)} / 5`;
+        badges.appendChild(r);
+      }
+
+      const noteEl = document.getElementById("detail-note");
+      if (book.note) {
+        noteEl.textContent = `“${book.note}”`;
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
+
+      const datesEl = document.getElementById("detail-dates");
+      datesEl.textContent = book.readDates ? `Read: ${book.readDates}` : "";
+    }
+
+    initReadingLog();
+  </script>
+</body>
+</html>

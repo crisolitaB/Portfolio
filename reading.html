@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- External CSS -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -52,15 +52,15 @@
       </div>
 
       <div class="telemetry-card">
-        <span class="telemetry-label">Prize Longlists</span>
-        <span class="telemetry-value" id="stat-prizes">—</span>
-        <span class="telemetry-sub" id="stat-prizes-sub">Booker, NBA, Women's Prize &amp; more</span>
+        <span class="telemetry-label">Pages Read</span>
+        <span class="telemetry-value" id="stat-pages">—</span>
+        <span class="telemetry-sub" id="stat-pages-sub">average per book</span>
       </div>
 
       <div class="telemetry-card">
-        <span class="telemetry-label">5-Star Reads ✧</span>
-        <span class="telemetry-value" id="stat-fives">—</span>
-        <span class="telemetry-sub" id="stat-fives-sub">highest rated</span>
+        <span class="telemetry-label">Prize Longlists ✧</span>
+        <span class="telemetry-value" id="stat-prizes">—</span>
+        <span class="telemetry-sub" id="stat-prizes-sub">Booker, NBA, Women's Prize &amp; more</span>
       </div>
 
       <div class="telemetry-card telemetry-card--wide">
@@ -107,7 +107,7 @@
       <aside class="book-detail-card" id="book-detail-card" aria-live="polite">
         <p class="detail-eyebrow" id="detail-eyebrow">Select a star ✧</p>
         <h2 class="detail-title" id="detail-title">Explore the Constellation</h2>
-        <p class="detail-author" id="detail-author">Hover or click any star on the map to read my notes, rating, and prize tags.</p>
+        <p class="detail-author" id="detail-author">Hover or click any star on the map to read my notes, page count, rating, and prize tags.</p>
         <div class="detail-badges" id="detail-badges"></div>
         <blockquote class="detail-note" id="detail-note" hidden></blockquote>
         <p class="detail-dates" id="detail-dates"></p>
@@ -248,25 +248,27 @@
 
     function renderTelemetry(books) {
       const total = books.length;
+      const totalPages = books.reduce((sum, b) => sum + (b.pages || 0), 0);
+      const avgPages = total ? Math.round(totalPages / total) : 0;
       const prizeCount = books.filter(b => b.prize).length;
       const prizePct = total ? Math.round((prizeCount / total) * 100) : 0;
-      const fiveCount = books.filter(b => b.rating === 5).length;
 
       document.getElementById("stat-books").textContent = total;
       document.getElementById("stat-books-sub").textContent =
         activeYear === "All" ? "all finished reads" : `finished in ${activeYear}`;
 
+      document.getElementById("stat-pages").textContent = totalPages.toLocaleString();
+      document.getElementById("stat-pages-sub").textContent = `avg. ${avgPages} pages / book`;
+
       document.getElementById("stat-prizes").textContent = `${prizePct}%`;
       document.getElementById("stat-prizes-sub").textContent = `${prizeCount} of ${total} books`;
-
-      document.getElementById("stat-fives").textContent = fiveCount;
-      document.getElementById("stat-fives-sub").textContent =
-        fiveCount === 1 ? "5-star rating" : "5-star ratings";
 
       const latest = books[books.length - 1];
       document.getElementById("stat-fourth-label").textContent = "Latest Finish";
       document.getElementById("stat-fourth-val").textContent = latest ? latest.title.split(":")[0] : "—";
-      document.getElementById("stat-fourth-sub").textContent = latest ? latest.author : "";
+      document.getElementById("stat-fourth-sub").textContent = latest
+        ? `${latest.author}${latest.pages ? ` · ${latest.pages} pp.` : ""}`
+        : "";
     }
 
     function renderConstellation(books) {
@@ -315,10 +317,9 @@
         const matchesFilter = matchesActiveFilter(book);
         const pages = book.pages || 260;
 
-        // Scale spine height between 110px and 235px based on page count
-        const heightPx = Math.round(110 + ((pages / maxPages) * 125));
-        // Subtle width bump for 5-star reads
-        const widthPx = book.rating === 5 ? 38 : 32;
+        // Scale spine height between 120px and 260px proportionally by page count
+        const heightPx = Math.round(120 + ((pages / maxPages) * 140));
+        const widthPx = book.rating === 5 ? 40 : 34;
 
         const spine = document.createElement("button");
         spine.className = `book-spine ${getGenreClass(book.genre)}`;
@@ -358,7 +359,7 @@
     function showShelfDetail(book) {
       document.getElementById("shelf-detail-title").textContent = `${book.title} — ${book.author}`;
       const parts = [];
-      if (book.pages) parts.push(`${book.pages} pp.`);
+      if (book.pages) parts.push(`${book.pages} pages`);
       if (book.genre) parts.push(book.genre);
       if (book.prize) parts.push(`✧ ${book.prize}`);
       if (book.rating) parts.push(`★ ${book.rating}`);

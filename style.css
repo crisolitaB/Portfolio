@@ -801,4 +801,544 @@ h1, h2, .site-name {
 }
 
 
+/* =========================================
+   Michigan Libraries Dashboard (.lib-*)
+   ========================================= */
+.lib-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 2rem 5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.lib-back-link {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--lime, #c8ff7a);
+    text-decoration: none;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-back-link:hover {
+    background-color: var(--lime, #c8ff7a);
+    color: var(--dark-green, #0f2f2a);
+}
+
+.lib-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.lib-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lime, #c8ff7a);
+    border: 1px solid rgba(200, 255, 122, 0.35);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+}
+
+.lib-title {
+    font-family: 'Forum', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+}
+
+.lib-subtitle {
+    max-width: 68ch;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin: 0;
+}
+
+.lib-year-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(200, 255, 122, 0.3);
+    border-radius: 999px;
+    padding: 0.25rem;
+    gap: 0.25rem;
+}
+
+.lib-year-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-year-btn.active {
+    background: var(--lime, #c8ff7a);
+    color: var(--dark-green, #0f2f2a);
+}
+
+.lib-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(200, 255, 122, 0.2);
+    border-radius: 16px;
+    padding: 1.35rem;
+    backdrop-filter: blur(6px);
+}
+
+.lib-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.lib-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.lib-kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    opacity: 0.75;
+}
+
+.lib-kpi-value {
+    font-family: 'Forum', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--lime, #c8ff7a);
+    line-height: 1.1;
+}
+
+.lib-kpi-sub,
+.lib-muted {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin: 0;
+}
+
+.lib-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.lib-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.lib-panel-head h2,
+.lib-section-head h2 {
+    font-family: 'Forum', serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+    margin: 0 0 0.2rem;
+}
+
+.lib-controls {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.lib-select-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+}
+
+.lib-select-wrap select,
+.lib-search-wrap input {
+    background: rgba(15, 47, 42, 0.9);
+    color: #f4f7f4;
+    border: 1px solid rgba(200, 255, 122, 0.35);
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+}
+
+.lib-filter-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.lib-pill {
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(200, 255, 122, 0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-pill.active,
+.lib-pill:hover {
+    background: var(--lime, #c8ff7a);
+    color: var(--dark-green, #0f2f2a);
+}
+
+.lib-svg-wrap {
+    position: relative;
+    width: 100%;
+}
+
+#lib-scatter {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.lib-gridline {
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-dasharray: 3 4;
+}
+
+.lib-axis-tick {
+    fill: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+}
+
+.lib-axis-label {
+    fill: var(--lime, #c8ff7a);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.lib-pt {
+    cursor: pointer;
+    transition: r 0.15s ease, opacity 0.15s ease;
+}
+
+.lib-pt-other {
+    fill: rgba(244, 247, 244, 0.42);
+}
+
+.lib-pt-kent {
+    fill: var(--lime, #c8ff7a);
+    stroke: var(--dark-green, #0f2f2a);
+    stroke-width: 1;
+}
+
+.lib-pt-selected {
+    fill: #ffffff;
+    stroke: var(--lime, #c8ff7a);
+    stroke-width: 2.5;
+}
+
+.lib-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #0a221e;
+    border: 1px solid var(--lime, #c8ff7a);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    max-width: 220px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+.lib-legend {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 0.5rem;
+}
+
+.lib-legend-count {
+    margin-left: auto;
+}
+
+.lib-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+}
+
+.lib-dot-kent  { background: var(--lime, #c8ff7a); }
+.lib-dot-other { background: rgba(244, 247, 244, 0.45); }
+
+/* Scorecard */
+.lib-search-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.1rem;
+}
+
+.lib-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--dark-green, #0f2f2a);
+    background: var(--lime, #c8ff7a);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+}
+
+.lib-score-head h3 {
+    font-family: 'Forum', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin: 0 0 0.2rem;
+}
+
+.lib-score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin: 1.1rem 0;
+}
+
+.lib-stat {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.lib-stat span {
+    font-size: 0.74rem;
+    opacity: 0.75;
+}
+
+.lib-stat strong {
+    font-size: 1.15rem;
+    color: var(--lime, #c8ff7a);
+    font-weight: 500;
+}
+
+.lib-usage-block {
+    margin: 1rem 0;
+}
+
+.lib-usage-head {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.lib-usage-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 0.55rem;
+}
+
+.lib-seg { height: 100%; }
+.seg-print   { background: var(--lime, #c8ff7a); }
+.seg-digital { background: #7dd3a8; }
+.seg-tech    { background: #4ea898; }
+.seg-prog    { background: #e9f5db; }
+
+.lib-usage-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.76rem;
+    opacity: 0.85;
+}
+
+.lib-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 0.3rem;
+}
+
+.lib-county-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    border-top: 1px solid rgba(200, 255, 122, 0.18);
+    padding-top: 0.85rem;
+    font-size: 0.76rem;
+}
+
+.lib-county-strip div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.lib-county-strip span { opacity: 0.72; }
+
+/* Locale Comparison */
+.lib-locale-section {
+    margin-bottom: 1.75rem;
+}
+
+.lib-locale-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.lib-locale-card h3 {
+    font-family: 'Forum', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin: 0 0 0.75rem;
+    color: var(--lime, #c8ff7a);
+}
+
+.lib-bar-row {
+    margin-bottom: 0.65rem;
+    font-size: 0.82rem;
+}
+
+.lib-bar-row span {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.lib-bar-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.lib-bar-fill {
+    height: 100%;
+    background: var(--lime, #c8ff7a);
+    border-radius: 999px;
+}
+
+/* Superlatives */
+.lib-superlatives-section {
+    margin-bottom: 1.75rem;
+}
+
+.lib-section-head {
+    margin-bottom: 1rem;
+}
+
+.lib-superlatives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+}
+
+.lib-award-card {
+    text-align: left;
+    color: inherit;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.lib-award-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--lime, #c8ff7a);
+}
+
+.lib-award-kicker {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lime, #c8ff7a);
+}
+
+.lib-award-winner {
+    font-family: 'Forum', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.lib-award-metric {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.lib-award-sub {
+    font-size: 0.78rem;
+    opacity: 0.72;
+}
+
+/* Methodology Drawer */
+.lib-methodology summary {
+    font-family: 'Forum', serif;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--lime, #c8ff7a);
+}
+
+.lib-method-body {
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    opacity: 0.88;
+}
+
+.lib-method-body code {
+    color: var(--lime, #c8ff7a);
+    font-size: 0.85em;
+}
+
+@media (max-width: 900px) {
+    .lib-workspace {
+        grid-template-columns: 1fr;
+    }
+    .lib-shell {
+        padding: 1.25rem 1.25rem 4rem;
+    }
+}
+
+
 

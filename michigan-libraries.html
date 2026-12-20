@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Michigan Public Libraries Dashboard — Crisol</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+<header class="top-bar">
+    <div class="site-name">
+        Crisol <span class="sparkle">✧</span>
+    </div>
+
+    <nav class="nav-menu">
+        <a href="index.html">home</a>
+        <a href="resume.html">resume</a>
+        <a href="projects.html" class="active">projects</a>
+        <a href="reading.html">reading</a>
+        <a href="contact.html">contact</a>
+    </nav>
+</header>
+
+<main class="lib-shell">
+    <a href="projects.html" class="lib-back-link">← back to projects</a>
+
+    <!-- Hero -->
+    <section class="lib-hero">
+        <div>
+            <span class="lib-eyebrow" id="lib-status-pill">Loading libraries.json…</span>
+            <h1 class="lib-title">Michigan Public Libraries &amp; Community Equity</h1>
+            <p class="lib-subtitle">
+                Exploring how Michigan's public library systems serve their communities across broadband access,
+                educational attainment, youth engagement, and rural–urban divides using IMLS Public Libraries Survey
+                and county-level Census ACS 5-year estimates.
+            </p>
+        </div>
+
+        <div class="lib-year-toggle" role="group" aria-label="Select fiscal year">
+            <button type="button" class="lib-year-btn" data-year="2019">FY 2019</button>
+            <button type="button" class="lib-year-btn active" data-year="2024">FY 2024</button>
+        </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="lib-kpi-grid" aria-label="Statewide key metrics">
+        <article class="lib-card lib-kpi">
+            <span class="lib-kpi-label">Active Library Systems</span>
+            <strong class="lib-kpi-value" id="kpi-total">—</strong>
+            <span class="lib-kpi-sub">IMLS reporting systems in MI</span>
+        </article>
+        <article class="lib-card lib-kpi">
+            <span class="lib-kpi-label">Avg Visits per Capita</span>
+            <strong class="lib-kpi-value" id="kpi-visits">—</strong>
+            <span class="lib-kpi-sub">Annual visits per service-area resident</span>
+        </article>
+        <article class="lib-card lib-kpi">
+            <span class="lib-kpi-label">Youth Program Attendance</span>
+            <strong class="lib-kpi-value" id="kpi-youth">—</strong>
+            <span class="lib-kpi-sub">Total children's program attendees</span>
+        </article>
+        <article class="lib-card lib-kpi">
+            <span class="lib-kpi-label">Avg County Broadband Gap</span>
+            <strong class="lib-kpi-value" id="kpi-internet">—</strong>
+            <span class="lib-kpi-sub">Households without home internet</span>
+        </article>
+    </section>
+
+    <!-- Main Explorer: Scatter + Scorecard -->
+    <section class="lib-workspace">
+        <!-- Scatter Plot Panel -->
+        <div class="lib-card lib-chart-panel">
+            <div class="lib-panel-head">
+                <div>
+                    <h2>Equity Explorer</h2>
+                    <p class="lib-muted">Click any dot to inspect that library's scorecard. Kent County systems glow in lime.</p>
+                </div>
+                <div class="lib-controls">
+                    <label class="lib-select-wrap">
+                        <span>X-Axis</span>
+                        <select id="x-metric">
+                            <option value="pct_no_internet">% Households Without Internet</option>
+                            <option value="pct_bachelors_plus">% Bachelor's Degree or Higher</option>
+                            <option value="pct_youth_u18">% Population Under 18</option>
+                            <option value="funding_cap">Operating Funding per Capita ($)</option>
+                        </select>
+                    </label>
+                    <label class="lib-select-wrap">
+                        <span>Y-Axis</span>
+                        <select id="y-metric">
+                            <option value="visits_cap">Visits per Capita</option>
+                            <option value="wifi_cap">Wi-Fi Sessions per Capita</option>
+                            <option value="kid_atten_cap">Youth Attendance per Capita</option>
+                            <option value="pct_digital">% Digital Circulation</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="lib-filter-row" id="locale-filters">
+                <button type="button" class="lib-pill active" data-locale="All">All Michigan</button>
+                <button type="button" class="lib-pill" data-locale="Urban">Urban</button>
+                <button type="button" class="lib-pill" data-locale="Suburban">Suburban</button>
+                <button type="button" class="lib-pill" data-locale="Rural">Rural</button>
+                <button type="button" class="lib-pill" data-locale="Kent">Kent County Only</button>
+            </div>
+
+            <div class="lib-svg-wrap">
+                <svg id="lib-scatter" viewBox="0 0 680 390" role="img" aria-label="Interactive scatter plot of Michigan libraries"></svg>
+                <div id="lib-tooltip" class="lib-tooltip" hidden></div>
+            </div>
+
+            <div class="lib-legend">
+                <span><i class="lib-dot lib-dot-kent"></i> Kent County</span>
+                <span><i class="lib-dot lib-dot-other"></i> Other MI Counties</span>
+                <span class="lib-legend-count" id="scatter-count"></span>
+            </div>
+        </div>
+
+        <!-- Library Scorecard Panel -->
+        <aside class="lib-card lib-scorecard">
+            <div class="lib-search-wrap">
+                <label for="lib-search" class="lib-kpi-label">Inspect a Library System</label>
+                <input type="search" id="lib-search" list="lib-datalist" placeholder="Search by library or county (e.g., Kent District)…">
+                <datalist id="lib-datalist"></datalist>
+            </div>
+
+            <div class="lib-score-head">
+                <span class="lib-badge" id="sc-locale">—</span>
+                <h3 id="sc-name">Select a library</h3>
+                <p class="lib-muted" id="sc-meta">—</p>
+            </div>
+
+            <div class="lib-score-grid">
+                <div class="lib-stat">
+                    <span>Visits / Capita</span>
+                    <strong id="sc-visits">—</strong>
+                </div>
+                <div class="lib-stat">
+                    <span>Funding / Capita</span>
+                    <strong id="sc-funding">—</strong>
+                </div>
+                <div class="lib-stat">
+                    <span>Wi-Fi / Capita</span>
+                    <strong id="sc-wifi">—</strong>
+                </div>
+                <div class="lib-stat">
+                    <span>Avg Weekly Hrs</span>
+                    <strong id="sc-hours">—</strong>
+                </div>
+                <div class="lib-stat">
+                    <span>Digital Circ</span>
+                    <strong id="sc-digital">—</strong>
+                </div>
+                <div class="lib-stat">
+                    <span>Philanthropy / Other</span>
+                    <strong id="sc-phil">—</strong>
+                </div>
+            </div>
+
+            <div class="lib-usage-block">
+                <div class="lib-usage-head">
+                    <span>How the Community Uses This Library</span>
+                </div>
+                <div class="lib-usage-bar" id="sc-usage-bar" aria-label="Community usage breakdown"></div>
+                <div class="lib-usage-legend" id="sc-usage-legend"></div>
+            </div>
+
+            <div class="lib-county-strip">
+                <div><span>County No-Internet</span><strong id="sc-no-net">—</strong></div>
+                <div><span>County BA+</span><strong id="sc-ba">—</strong></div>
+                <div><span>County Under 18</span><strong id="sc-u18">—</strong></div>
+            </div>
+        </aside>
+    </section>
+
+    <!-- Urban / Suburban / Rural Comparison -->
+    <section class="lib-card lib-locale-section">
+        <div class="lib-panel-head">
+            <div>
+                <h2>Urban, Suburban &amp; Rural Snapshot</h2>
+                <p class="lib-muted">Average per-capita library engagement by IMLS locale classification.</p>
+            </div>
+        </div>
+        <div class="lib-locale-grid" id="locale-bars"></div>
+    </section>
+
+    <!-- 10 Library Superlatives -->
+    <section class="lib-superlatives-section">
+        <div class="lib-section-head">
+            <h2>Michigan Library Superlatives</h2>
+            <p class="lib-muted">Click any winner to load its full community scorecard above.</p>
+        </div>
+        <div class="lib-superlatives-grid" id="superlatives-grid"></div>
+    </section>
+
+    <!-- Collapsible Methodology -->
+    <details class="lib-card lib-methodology">
+        <summary>Methodology &amp; Data Notes</summary>
+        <div class="lib-method-body">
+            <p>
+                <strong>Data Sources:</strong> Institute of Museum and Library Services (IMLS) Public Libraries Survey
+                (FY 2019 &amp; FY 2024 Administrative Entity and Outlet files) joined to U.S. Census American Community
+                Survey (ACS) 5-year estimates (2015–2019 and 2020–2024) via <code>tidycensus</code>.
+            </p>
+            <p>
+                <strong>Geographic Granularity:</strong> County-level ACS 5-year estimates were chosen over county
+                subdivisions to minimize rural sampling margins of error and avoid mismatching multi-municipality
+                district libraries (such as Kent District Library) to a single headquarters township.
+            </p>
+            <p>
+                <strong>Cleaning &amp; Normalization:</strong> IMLS sentinel codes (<code>-1</code>, <code>-3</code>,
+                <code>-9</code>) were recoded to <code>NA</code> prior to aggregation. Per-capita metrics divide by
+                legal service area population (<code>POPU_LSA</code>). Per-capita superlatives apply a minimum service
+                population threshold (1,000 residents; 500 for Rural Powerhouse) to prevent extreme small-town outliers.
+            </p>
+        </div>
+    </details>
+</main>
+
+<!-- Floating sparkles -->
+<div class="floating-sparkle sparkle-one">✧</div>
+<div class="floating-sparkle sparkle-two">✧</div>
+
+<script>
+(() => {
+    const AWARD_META = {
+        foot_traffic:  { title: "Foot Traffic Champion",  unit: " visits/cap",   desc: "Highest annual visits per resident" },
+        kid_friendly:  { title: "Most Kid-Friendly",      unit: " youth/cap",    desc: "Highest children's program attendance per capita" },
+        digital_net:   { title: "Digital Safety Net",     unit: " Wi-Fi/cap",    desc: "Highest public Wi-Fi sessions per resident" },
+        rural_power:   { title: "Rural Powerhouse",       unit: " visits/cap",   desc: "Top per-capita visits among rural systems" },
+        generous_ill:  { title: "Most Generous Neighbor", unit: " net loans",    desc: "Largest net interlibrary loan lender" },
+        digital_first: { title: "Digital-First Library",  unit: "% digital",     desc: "Highest share of e-book & e-audio circulation" },
+        philanthropy:  { title: "Philanthropy Darling",   unit: "% other rev",   desc: "Highest share of local philanthropic/other income" },
+        always_open:   { title: "Always Open Award",      unit: " hrs/wk",       desc: "Highest average weekly branch open hours" },
+        teen_hangout:  { title: "Teen Hangout",           unit: " YA/cap",       desc: "Highest young adult program attendance per capita" },
+        comeback:      { title: "Best Comeback Story",    unit: "% vs 2019",     desc: "Strongest 2019 → 2024 rebound in visits" }
+    };
+
+    const METRIC_LABELS = {
+        pct_no_internet:    "% Households Without Internet",
+        pct_bachelors_plus: "% Bachelor's Degree or Higher",
+        pct_youth_u18:      "% Population Under 18",
+        funding_cap:        "Operating Funding / Capita ($)",
+        visits_cap:         "Visits / Capita",
+        wifi_cap:           "Wi-Fi Sessions / Capita",
+        kid_atten_cap:      "Youth Attendance / Capita",
+        pct_digital:        "% Digital Circulation"
+    };
+
+    let allData = null;
+    let currentYear = "2024";
+    let currentLocale = "All";
+    let selectedLibId = null;
+
+    const fmtNum = (n, d = 2) => (n === null || n === undefined || Number.isNaN(n)) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+    const fmtInt = (n) => (n === null || n === undefined || Number.isNaN(n)) ? "—" : Math.round(n).toLocaleString();
+
+    async function init() {
+        const pill = document.getElementById("lib-status-pill");
+        try {
+            const res = await fetch("data/processed/libraries.json");
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            allData = await res.json();
+            if (!allData[currentYear]) currentYear = Object.keys(allData)[0];
+            pill.textContent = "Live Data · IMLS PLS + Census ACS";
+            bindControls();
+            renderYear();
+        } catch (err) {
+            pill.textContent = "Could not load data/processed/libraries.json";
+            console.error(err);
+        }
+    }
+
+    function bindControls() {
+        document.querySelectorAll(".lib-year-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (!allData[btn.dataset.year]) return;
+                currentYear = btn.dataset.year;
+                document.querySelectorAll(".lib-year-btn").forEach(b => b.classList.toggle("active", b === btn));
+                renderYear();
+            });
+        });
+
+        document.querySelectorAll("#locale-filters .lib-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentLocale = btn.dataset.locale;
+                document.querySelectorAll("#locale-filters .lib-pill").forEach(b => b.classList.toggle("active", b === btn));
+                renderScatter();
+            });
+        });
+
+        document.getElementById("x-metric").addEventListener("change", renderScatter);
+        document.getElementById("y-metric").addEventListener("change", renderScatter);
+
+        const searchInput = document.getElementById("lib-search");
+        searchInput.addEventListener("change", () => {
+            const yr = allData[currentYear];
+            const val = searchInput.value.trim().toLowerCase();
+            const match = yr.libraries.find(l =>
+                l.name.toLowerCase() === val ||
+                `${l.name} (${l.county})`.toLowerCase() === val ||
+                l.name.toLowerCase().includes(val)
+            );
+            if (match) {
+                selectedLibId = match.id;
+                renderScorecard(match);
+                renderScatter();
+            }
+        });
+    }
+
+    function renderYear() {
+        const yr = allData[currentYear];
+        // KPIs
+        document.getElementById("kpi-total").textContent = fmtInt(yr.kpis.total_libraries);
+        document.getElementById("kpi-visits").textContent = fmtNum(yr.kpis.avg_visits_cap, 2);
+        document.getElementById("kpi-youth").textContent = fmtInt(yr.kpis.total_kid_atten);
+        document.getElementById("kpi-internet").textContent = `${fmtNum(yr.kpis.avg_no_internet, 1)}%`;
+
+        // Datalist
+        const dl = document.getElementById("lib-datalist");
+        dl.innerHTML = yr.libraries
+            .map(l => `<option value="${l.name} (${l.county})"></option>`)
+            .join("");
+
+        // Default scorecard to Kent District Library or first Kent library
+        let active = yr.libraries.find(l => l.id === selectedLibId)
+            || yr.libraries.find(l => l.name.toLowerCase().includes("kent district"))
+            || yr.libraries.find(l => l.is_kent)
+            || yr.libraries[0];
+        if (active) {
+            selectedLibId = active.id;
+            renderScorecard(active);
+        }
+
+        renderScatter();
+        renderLocaleBars();
+        renderSuperlatives();
+    }
+
+    function renderScatter() {
+        const yr = allData[currentYear];
+        const xKey = document.getElementById("x-metric").value;
+        const yKey = document.getElementById("y-metric").value;
+        const svg = document.getElementById("lib-scatter");
+        const tip = document.getElementById("lib-tooltip");
+
+        const filtered = yr.libraries.filter(l => {
+            if (l[xKey] === null || l[yKey] === null) return false;
+            if (currentLocale === "Kent") return l.is_kent;
+            if (currentLocale !== "All") return l.locale === currentLocale;
+            return true;
+        });
+
+        document.getElementById("scatter-count").textContent = `Showing ${filtered.length} systems`;
+
+        const W = 680, H = 390, pad = { t: 22, r: 24, b: 50, l: 60 };
+        const plotW = W - pad.l - pad.r;
+        const plotH = H - pad.t - pad.b;
+
+        const xs = filtered.map(d => d[xKey]);
+        const ys = filtered.map(d => d[yKey]);
+        const xMin = Math.min(...xs, 0);
+        const xMax = Math.max(...xs, 1) * 1.06;
+        const yMin = 0;
+        const yMax = Math.max(...ys, 1) * 1.08;
+
+        const sx = v => pad.l + ((v - xMin) / (xMax - xMin || 1)) * plotW;
+        const sy = v => pad.t + plotH - ((v - yMin) / (yMax - yMin || 1)) * plotH;
+
+        let html = "";
+        // Gridlines & ticks
+        for (let i = 0; i <= 4; i++) {
+            const yVal = yMin + (i / 4) * (yMax - yMin);
+            const yPos = sy(yVal);
+            html += `<line x1="${pad.l}" y1="${yPos}" x2="${W - pad.r}" y2="${yPos}" class="lib-gridline" />`;
+            html += `<text x="${pad.l - 10}" y="${yPos + 4}" text-anchor="end" class="lib-axis-tick">${fmtNum(yVal, 1)}</text>`;
+
+            const xVal = xMin + (i / 4) * (xMax - xMin);
+            const xPos = sx(xVal);
+            html += `<text x="${xPos}" y="${H - pad.b + 18}" text-anchor="middle" class="lib-axis-tick">${fmtNum(xVal, 1)}</text>`;
+        }
+
+        // Axis labels
+        html += `<text x="${pad.l + plotW / 2}" y="${H - 10}" text-anchor="middle" class="lib-axis-label">${METRIC_LABELS[xKey]}</text>`;
+        html += `<text x="16" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t + plotH / 2})" class="lib-axis-label">${METRIC_LABELS[yKey]}</text>`;
+
+        // Draw non-Kent first so Kent & selected sit on top
+        const ordered = [...filtered].sort((a, b) => Number(a.is_kent) - Number(b.is_kent));
+        ordered.forEach(d => {
+            const cx = sx(d[xKey]);
+            const cy = sy(d[yKey]);
+            const isSel = d.id === selectedLibId;
+            const r = isSel ? 7 : (d.is_kent ? 5.5 : 3.8);
+            const cls = isSel ? "lib-pt-selected" : (d.is_kent ? "lib-pt-kent" : "lib-pt-other");
+            html += `<circle cx="${cx}" cy="${cy}" r="${r}" class="lib-pt ${cls}" data-id="${d.id}" />`;
+        });
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll(".lib-pt").forEach(pt => {
+            const lib = yr.libraries.find(l => l.id === pt.dataset.id);
+            pt.addEventListener("mouseenter", e => {
+                tip.hidden = false;
+                tip.innerHTML = `<strong>${lib.name}</strong><br>${lib.county} County · ${lib.locale}<br>${METRIC_LABELS[xKey]}: ${fmtNum(lib[xKey])}<br>${METRIC_LABELS[yKey]}: ${fmtNum(lib[yKey])}`;
+            });
+            pt.addEventListener("mousemove", e => {
+                const rect = svg.parentElement.getBoundingClientRect();
+                tip.style.left = `${Math.min(e.clientX - rect.left + 12, rect.width - 210)}px`;
+                tip.style.top = `${Math.max(e.clientY - rect.top - 14, 8)}px`;
+            });
+            pt.addEventListener("mouseleave", () => { tip.hidden = true; });
+            pt.addEventListener("click", () => {
+                selectedLibId = lib.id;
+                renderScorecard(lib);
+                renderScatter();
+            });
+        });
+    }
+
+    function renderScorecard(lib) {
+        document.getElementById("sc-locale").textContent = `${lib.locale}${lib.is_kent ? " · Kent County" : ""}`;
+        document.getElementById("sc-name").textContent = lib.name;
+        document.getElementById("sc-meta").textContent = `${lib.county} County · Service Pop: ${fmtInt(lib.pop)}`;
+
+        document.getElementById("sc-visits").textContent = fmtNum(lib.visits_cap, 2);
+        document.getElementById("sc-funding").textContent = lib.funding_cap !== null ? `$${fmtNum(lib.funding_cap, 2)}` : "—";
+        document.getElementById("sc-wifi").textContent = fmtNum(lib.wifi_cap, 2);
+        document.getElementById("sc-hours").textContent = lib.weekly_hours !== null ? `${fmtNum(lib.weekly_hours, 1)}h` : "—";
+        document.getElementById("sc-digital").textContent = lib.pct_digital !== null ? `${fmtNum(lib.pct_digital, 1)}%` : "—";
+        document.getElementById("sc-phil").textContent = lib.pct_philanthropy !== null ? `${fmtNum(lib.pct_philanthropy, 1)}%` : "—";
+
+        document.getElementById("sc-no-net").textContent = lib.pct_no_internet !== null ? `${fmtNum(lib.pct_no_internet, 1)}%` : "—";
+        document.getElementById("sc-ba").textContent = lib.pct_bachelors_plus !== null ? `${fmtNum(lib.pct_bachelors_plus, 1)}%` : "—";
+        document.getElementById("sc-u18").textContent = lib.pct_youth_u18 !== null ? `${fmtNum(lib.pct_youth_u18, 1)}%` : "—";
+
+        // Community usage segmented bar
+        const segs = [
+            { label: "Print",     pct: lib.use_print_pct   || 0, cls: "seg-print" },
+            { label: "Digital",   pct: lib.use_digital_pct || 0, cls: "seg-digital" },
+            { label: "Wi-Fi/PC",  pct: lib.use_tech_pct    || 0, cls: "seg-tech" },
+            { label: "Programs",  pct: lib.use_prog_pct    || 0, cls: "seg-prog" }
+        ];
+
+        document.getElementById("sc-usage-bar").innerHTML = segs
+            .filter(s => s.pct > 0)
+            .map(s => `<div class="lib-seg ${s.cls}" style="width:${s.pct}%" title="${s.label}: ${fmtNum(s.pct, 1)}%"></div>`)
+            .join("");
+
+        document.getElementById("sc-usage-legend").innerHTML = segs
+            .map(s => `<span><i class="lib-swatch ${s.cls}"></i>${s.label} ${fmtNum(s.pct, 1)}%</span>`)
+            .join("");
+    }
+
+    function renderLocaleBars() {
+        const rows = allData[currentYear].locale_summary || [];
+        const maxVisits = Math.max(...rows.map(r => r.avg_visits_cap || 0), 1);
+        const maxWifi   = Math.max(...rows.map(r => r.avg_wifi_cap || 0), 1);
+        const maxYouth  = Math.max(...rows.map(r => r.avg_kid_atten_cap || 0), 1);
+
+        document.getElementById("locale-bars").innerHTML = rows.map(r => `
+            <div class="lib-locale-card">
+                <h3>${r.locale_group}</h3>
+                <div class="lib-bar-row">
+                    <span>Visits / Cap <strong>${fmtNum(r.avg_visits_cap, 2)}</strong></span>
+                    <div class="lib-bar-track"><div class="lib-bar-fill" style="width:${(r.avg_visits_cap / maxVisits) * 100}%"></div></div>
+                </div>
+                <div class="lib-bar-row">
+                    <span>Wi-Fi / Cap <strong>${fmtNum(r.avg_wifi_cap, 2)}</strong></span>
+                    <div class="lib-bar-track"><div class="lib-bar-fill" style="width:${(r.avg_wifi_cap / maxWifi) * 100}%"></div></div>
+                </div>
+                <div class="lib-bar-row">
+                    <span>Youth Atten / Cap <strong>${fmtNum(r.avg_kid_atten_cap, 2)}</strong></span>
+                    <div class="lib-bar-track"><div class="lib-bar-fill" style="width:${(r.avg_kid_atten_cap / maxYouth) * 100}%"></div></div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function renderSuperlatives() {
+        const yr = allData[currentYear];
+        const grid = document.getElementById("superlatives-grid");
+        grid.innerHTML = (yr.superlatives || []).map(s => {
+            const meta = AWARD_META[s.award_id] || { title: s.award_id, unit: "", desc: "" };
+            const formattedVal = s.award_id === "generous_ill"
+                ? `+${fmtInt(s.value)}${meta.unit}`
+                : `${fmtNum(s.value, s.award_id === "comeback" ? 1 : 2)}${meta.unit}`;
+            return `
+                <button type="button" class="lib-card lib-award-card" data-libname="${s.LIBNAME}">
+                    <span class="lib-award-kicker">${meta.title}</span>
+                    <strong class="lib-award-winner">${s.LIBNAME}</strong>
+                    <span class="lib-award-metric">${formattedVal}</span>
+                    <span class="lib-award-sub">${s.county_clean} County · ${s.locale_group}</span>
+                </button>
+            `;
+        }).join("");
+
+        grid.querySelectorAll(".lib-award-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const match = yr.libraries.find(l => l.name === card.dataset.libname);
+                if (match) {
+                    selectedLibId = match.id;
+                    renderScorecard(match);
+                    renderScatter();
+                    document.querySelector(".lib-scorecard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+            });
+        });
+    }
+
+    init();
+})();
+</script>
+
+</body>
+</html>
